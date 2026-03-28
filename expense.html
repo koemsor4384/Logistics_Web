@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DLTS Cambodia - Expense list</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .expense-form-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .expense-input-table th,
+        .expense-input-table td {
+            border: 1px solid #e5e7eb;
+            padding: 12px;
+            vertical-align: middle;
+        }
+
+        .expense-input-table th {
+            background-color: #ffffff;
+            font-weight: 500;
+            text-align: left;
+            color: #1f2937;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .form-control-expense {
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 8px 12px;
+            width: 100%;
+            outline: none;
+        }
+
+        .form-control-expense:focus {
+            border-color: #6366f1;
+        }
+
+        .outcome-section {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .outcome-header {
+            background-color: #d1d5db;
+            padding: 12px 20px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #1f2937;
+        }
+
+        .outcome-table th {
+            color: #6366f1;
+            font-weight: 500;
+            border: 1px solid #e5e7eb;
+            padding: 12px 20px;
+            text-align: left;
+        }
+
+        .outcome-table td {
+            padding: 12px 20px;
+            color: #1f2937;
+            border: 1px solid #e5e7eb;
+        }
+
+        .total-row {
+            font-weight: bold;
+            background-color: #fff;
+        }
+
+        .total-row td {
+            border: 1px solid #e5e7eb;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top Navbar -->
+    <nav class="top-navbar">
+        <div class="brand-logo">
+            <div class="logo-circle">DL</div>
+            <div>
+                <div class="fw-bold">DLTS Cambodia</div>
+                <div style="font-size: 0.75rem; font-weight: 400; opacity: 0.9;">Domestic Logistic Tracking - Gen-Z-UI
+                </div>
+            </div>
+        </div>
+        <div class="user-profile">
+            <div class="text-end d-none d-md-block">
+                <div class="fw-bold">Hello,</div>
+                <div style="font-size: 0.8rem;">SAY Koemsor</div>
+            </div>
+            <img src="https://ui-avatars.com/api/?name=Say+Koemsor&background=0D8ABC&color=fff" alt="User"
+                class="user-avatar">
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">MAIN</div>
+        <nav class="nav flex-column">
+            <a href="index.html" class="nav-link">
+                <i class="bi bi-grid-1x2-fill"></i> Dashboard
+            </a>
+            <a href="shipment.html" class="nav-link">
+                <i class="bi bi-plus-circle"></i> Shipment
+            </a>
+            <a href="tracking.html" class="nav-link">
+                <i class="bi bi-eye"></i> Tracking Page
+            </a>
+            <a href="branches.html" class="nav-link">
+                <i class="bi bi-diagram-3"></i> Branches
+            </a>
+            <a href="users.html" class="nav-link">
+                <i class="bi bi-people"></i> Staff
+            </a>
+            <a href="expense.html" class="nav-link active">
+                <i class="bi bi-wallet2"></i> Expense
+            </a>
+            <a href="truck.html" class="nav-link">
+                <i class="bi bi-truck"></i> Truck
+            </a>
+            <div class="nav-item">
+                <a href="#reportSubmenu" class="nav-link d-flex justify-content-between align-items-center"
+                    data-bs-toggle="collapse">
+                    <span><i class="bi bi-file-earmark-text"></i> Report</span>
+                    <i class="bi bi-chevron-down small"></i>
+                </a>
+                <div class="collapse" id="reportSubmenu">
+                    <nav class="nav flex-column ms-3 small">
+                        <a href="report.html" class="nav-link py-1">. Shipment</a>
+                        <a href="income-outcome.html" class="nav-link py-1">. Outcome</a>
+                        <a href="staff-info.html" class="nav-link py-1">. Staff Info</a>
+                        <a href="report-branches.html" class="nav-link py-1">. Branch</a>
+                        <a href="vehicle-truck.html" class="nav-link py-1">. Vehicle truck</a>
+                    </nav>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+            <h2 class="fw-bold m-0">Expense list</h2>
+
+            <div class="d-flex gap-3 align-items-center">
+                <div class="bg-white border rounded px-3 py-2 d-flex align-items-center gap-2"
+                    style="min-width: 200px;">
+                    <select class="border-0 bg-transparent w-100 outline-none" id="branchFilter">
+                        <option>All Branches</option>
+                        <option>Touk kork</option>
+                        <option>Toek Tla</option>
+                        <option>Sen sok</option>
+                        <option>Battambang</option>
+                        <option>Kampong Cham</option>
+                        <option>Siem Reap</option>
+                        <option>Tbung Khmum</option>
+                        <option>Phnom Penh</option>
+                    </select>
+                    <i class="bi bi-chevron-down small"></i>
+                </div>
+
+                <div class="bg-white border rounded px-3 py-2 d-flex align-items-center gap-2">
+                    <span id="currentDate">12, December 2025</span>
+                    <i class="bi bi-calendar-event"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Form Card -->
+        <div class="expense-form-card p-0 overflow-hidden mb-4 rounded-3 border">
+            <div class="outcome-header py-2 px-4" style="background-color: #d1d5db; font-size: 1rem; font-weight: 500;">
+                Expense list
+            </div>
+            <div class="p-4 bg-white">
+                <div class="table-responsive">
+                    <table class="table expense-input-table mb-4">
+                        <thead class="bg-white">
+                            <tr>
+                                <th style="width: 15%;">Type of expense</th>
+                                <th style="width: 15%;">Branch</th>
+                                <th style="width: 20%;">Description</th>
+                                <th style="width: 10%;">Truck ID</th>
+                                <th style="width: 8%;">QTY</th>
+                                <th style="width: 12%;">Amount</th>
+                                <th style="width: 20%;">Total Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="p-2">
+                                    <select class="form-select border-0 shadow-none" id="expenseType">
+                                        <option>Gasoline</option>
+                                        <option>Maintenance</option>
+                                        <option>Others</option>
+                                    </select>
+                                </td>
+                                <td class="p-2">
+                                    <select class="form-select border-0 shadow-none" id="expenseBranch">
+                                        <option>Touk kork</option>
+                                        <option>Toek Tla</option>
+                                        <option>Sen sok</option>
+                                        <option>Battambang</option>
+                                        <option>Kampong Cham</option>
+                                        <option>Siem Reap</option>
+                                        <option>Tbung Khmum</option>
+                                        <option>Phnom Penh</option>
+                                    </select>
+                                </td>
+                                <td class="p-2">
+                                    <input type="text" id="expenseDescription"
+                                        class="form-control-expense border rounded" placeholder="Description">
+                                </td>
+                                <td class="p-2">
+                                    <input type="text" id="expenseTruckId" class="form-control-expense border rounded"
+                                        placeholder="Truck ID">
+                                </td>
+                                <td class="p-2">
+                                    <input type="number" id="expenseQty"
+                                        class="form-control-expense text-center border rounded" value="1" min="1">
+                                </td>
+                                <td class="p-2">
+                                    <div class="input-group input-group-sm">
+                                        <input type="number" id="expenseAmount"
+                                            class="form-control-expense text-center border rounded" value="1" min="0">
+                                    </div>
+                                </td>
+                                <td class="p-2">
+                                    <input type="text" id="expenseTotal"
+                                        class="form-control-expense text-center border rounded" value="1 $" readonly>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2">
+                    <button class="btn btn-danger px-4" id="closeExpenseBtn" style="border-radius: 6px;">
+                        <i class="bi bi-x-lg"></i> Close
+                    </button>
+                    <button class="btn btn-success px-4" id="saveExpenseBtn" style="border-radius: 6px;">
+                        <i class="bi bi-check-lg"></i> Save
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Outcome Section -->
+        <div class="outcome-section rounded-3 border">
+            <div class="outcome-header py-2 px-4" style="background-color: #d1d5db; font-size: 1rem; font-weight: 500;">
+                Expense
+            </div>
+            <div class="p-4 bg-white">
+                <div class="table-responsive">
+                    <table class="table outcome-table mb-0">
+                        <thead>
+                            <tr style="color: #6366f1;">
+                                <th class="border-0">Type of expense</th>
+                                <th class="border-0">Branch</th>
+                                <th class="border-0">Date Time</th>
+                                <th class="border-0">Truck ID</th>
+                                <th class="border-0">QTY</th>
+                                <th class="border-0">Amount</th>
+                                <th class="border-0">Description</th>
+                                <th class="border-0">Total Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expenseTableBody">
+                            <!-- Dynamic Rows -->
+                        </tbody>
+                        <tfoot>
+                            <tr class="total-row border-top-0">
+                                <td colspan="7" class="ps-3 py-3 border-0">Outcome Total</td>
+                                <td id="outcomeTotal" class="ps-3 py-3 border-0">12 $</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/data-manager.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

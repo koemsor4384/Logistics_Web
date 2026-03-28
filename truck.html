@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DLTS Cambodia - Truck List</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .truck-form-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            border: 1px solid #e5e7eb;
+        }
+
+        .truck-input-table th,
+        .truck-input-table td {
+            border: 1px solid #e5e7eb;
+            padding: 12px;
+            vertical-align: middle;
+        }
+
+        .truck-input-table th {
+            background-color: #ffffff;
+            font-weight: 500;
+            text-align: left;
+            color: #1f2937;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .form-control-truck {
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 8px 12px;
+            width: 100%;
+            outline: none;
+        }
+
+        .form-control-truck:focus {
+            border-color: #6366f1;
+        }
+
+        .list-section {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e5e7eb;
+        }
+
+        .section-header {
+            background-color: #d1d5db;
+            padding: 8px 20px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #1f2937;
+        }
+
+        .list-table th {
+            color: #6366f1;
+            font-weight: 500;
+            border: 1px solid #e5e7eb;
+            padding: 12px 20px;
+            text-align: left;
+        }
+
+        .list-table td {
+            padding: 12px 20px;
+            color: #1f2937;
+            border: 1px solid #e5e7eb;
+        }
+
+        .form-select-truck {
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 8px 12px;
+            width: 100%;
+            outline: none;
+            background-color: #fff;
+        }
+
+        .form-select-truck:focus {
+            border-color: #6366f1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top Navbar -->
+    <nav class="top-navbar">
+        <div class="brand-logo">
+            <div class="logo-circle">DL</div>
+            <div>
+                <div class="fw-bold">DLTS Cambodia</div>
+                <div style="font-size: 0.75rem; font-weight: 400; opacity: 0.9;">Domestic Logistic Tracking - Gen-Z-UI
+                </div>
+            </div>
+        </div>
+        <div class="user-profile">
+            <div class="text-end d-none d-md-block">
+                <div class="fw-bold">Hello,</div>
+                <div style="font-size: 0.8rem;">SAY Koemsor</div>
+            </div>
+            <img src="https://ui-avatars.com/api/?name=Say+Koemsor&background=0D8ABC&color=fff" alt="User"
+                class="user-avatar">
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">MAIN</div>
+        <nav class="nav flex-column">
+            <a href="index.html" class="nav-link">
+                <i class="bi bi-grid-1x2-fill"></i> Dashboard
+            </a>
+            <a href="shipment.html" class="nav-link">
+                <i class="bi bi-plus-circle"></i> Shipment
+            </a>
+            <a href="tracking.html" class="nav-link">
+                <i class="bi bi-eye"></i> Tracking Page
+            </a>
+            <a href="branches.html" class="nav-link">
+                <i class="bi bi-diagram-3"></i> Branches
+            </a>
+            <a href="users.html" class="nav-link">
+                <i class="bi bi-people"></i> Staff
+            </a>
+            <a href="expense.html" class="nav-link">
+                <i class="bi bi-wallet2"></i> Expense
+            </a>
+            <a href="truck.html" class="nav-link active">
+                <i class="bi bi-truck"></i> Truck
+            </a>
+            <div class="nav-item">
+                <a href="#reportSubmenu" class="nav-link d-flex justify-content-between align-items-center"
+                    data-bs-toggle="collapse">
+                    <span><i class="bi bi-file-earmark-text"></i> Report</span>
+                    <i class="bi bi-chevron-down small"></i>
+                </a>
+                <div class="collapse" id="reportSubmenu">
+                    <nav class="nav flex-column ms-3 small">
+                        <a href="report.html" class="nav-link py-1">. Shipment</a>
+                        <a href="income-outcome.html" class="nav-link py-1">. Outcome</a>
+                        <a href="staff-info.html" class="nav-link py-1">. Staff Info</a>
+                        <a href="report-branches.html" class="nav-link py-1">. Branch</a>
+                        <a href="vehicle-truck.html" class="nav-link py-1">. Vehicle truuck</a>
+                    </nav>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content" style="background-color: #f8fafc; min-height: calc(100vh - 70px);">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 mt-2">
+            <h3 class="fw-bold m-0" style="color: #0f172a;">Truck List</h3>
+        </div>
+
+        <div class="mb-4">
+            <div class="bg-white border rounded px-3 py-2 d-inline-flex align-items-center gap-2"
+                style="min-width: 220px; border-color: #d1d5db !important;">
+                <select class="border-0 bg-transparent w-100 outline-none" id="branchFilter"
+                    style="color: #1f2937; font-size: 0.95rem;">
+                    <option>All Branches</option>
+                    <option>Touk kork</option>
+                    <option>Toek Tla</option>
+                    <option>Sen sok</option>
+                    <option>Battambang</option>
+                    <option>Kampong Cham</option>
+                    <option>Siem Reap</option>
+                    <option>Tbung Khmum</option>
+                    <option>Phnom Penh</option>
+                </select>
+                <i class="bi bi-chevron-down text-secondary small"></i>
+            </div>
+        </div>
+
+        <!-- Create Truck Card -->
+        <div class="truck-form-card p-0 overflow-hidden mb-5">
+            <div class="section-header">
+                Create Truck
+            </div>
+            <div class="p-4 bg-white">
+                <div class="table-responsive">
+                    <table class="table truck-input-table mb-4">
+                        <thead class="bg-white">
+                            <tr>
+                                <th style="width: 25%; font-weight: 400;">Truck ID</th>
+                                <th style="width: 25%; font-weight: 400;">Type</th>
+                                <th style="width: 25%; font-weight: 400;">Model</th>
+                                <th style="width: 25%; font-weight: 400;">Date Time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="p-4">
+                                    <input type="text" id="truckIdInput" class="form-control-truck"
+                                        placeholder="TRK-001" style="color: #9ca3af;" readonly>
+                                </td>
+                                <td class="p-4">
+                                    <select class="form-select-truck" id="truckTypeInput">
+                                        <option>Small car</option>
+                                        <option>Big car</option>
+                                    </select>
+                                </td>
+                                <td class="p-4">
+                                    <input type="text" id="truckModelInput" class="form-control-truck" placeholder="">
+                                </td>
+                                <td class="p-4">
+                                    <div class="position-relative">
+                                        <input type="text" id="truckDateDisplay" class="form-control-truck pe-5"
+                                            value="12, December 2025"
+                                            readonly
+                                            style="cursor: pointer;"
+                                            onclick="document.getElementById('truckDateInput').showPicker()">
+                                        <i class="bi bi-calendar3 position-absolute"
+                                            style="right: 14px; top: 50%; transform: translateY(-50%); color: #6b7280; cursor: pointer;"
+                                            onclick="document.getElementById('truckDateInput').showPicker()"></i>
+                                        <input type="date" id="truckDateInput"
+                                            style="position: absolute; opacity: 0; width: 1px; height: 1px; top: 0; left: 0; pointer-events: none;"
+                                            onchange="
+                                                const d = new Date(this.value + 'T00:00:00');
+                                                document.getElementById('truckDateDisplay').value =
+                                                    d.getDate() + ', ' + d.toLocaleString('en-US', {month: 'long'}) + ' ' + d.getFullYear();
+                                            ">
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="d-flex justify-content-end gap-3 mt-4">
+                    <button class="btn btn-danger px-4 py-2 fw-medium" id="closeTruckBtn"
+                        style="border-radius: 6px; background-color: #ef4444; border-color: #ef4444;">
+                        <i class="bi bi-x-lg me-1"></i> Close
+                    </button>
+                    <button class="btn btn-success px-4 py-2 fw-medium" id="saveTruckBtn"
+                        style="border-radius: 6px; background-color: #10b981; border-color: #10b981;">
+                        <i class="bi bi-check-lg me-1"></i> Save
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- List Section -->
+        <div class="list-section">
+            <div class="section-header" style="background-color: #e5e7eb; font-weight: 600;">
+                List
+            </div>
+            <div class="p-0 bg-white">
+                <div class="table-responsive">
+                    <table class="table list-table mb-0">
+                        <thead>
+                            <tr>
+                                <th class="border-start-0 border-top-0" style="font-weight: 400;">Truck ID</th>
+                                <th class="border-top-0" style="font-weight: 400;">Type</th>
+                                <th class="border-top-0" style="font-weight: 400;">Model</th>
+                                <th class="border-end-0 border-top-0" style="font-weight: 400;">Date time</th>
+                            </tr>
+
+                        </thead>
+                        <tbody id="truckTableBody">
+                            <tr>
+                                <td class="border-start-0">TRK-001</td>
+                                <td>small car</td>
+                                <td>lanthom</td>
+                                <td class="border-end-0">12, December 2025</td>
+                            </tr>
+                            <tr>
+                                <td class="border-start-0">TRK-002</td>
+                                <td>small car</td>
+                                <td>lanthom</td>
+                                <td class="border-end-0">12, December 2025</td>
+                            </tr>
+                            <tr>
+                                <td class="border-start-0 border-bottom-0">TRK-003</td>
+                                <td class="border-bottom-0">Big car</td>
+                                <td class="border-bottom-0">lanthom</td>
+                                <td class="border-end-0 border-bottom-0">12, December 2025</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/data-manager.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // Adjust Report chevron when expanded
+        document.getElementById('reportSubmenu').addEventListener('show.bs.collapse', function () {
+            document.querySelector('[data-bs-target="#reportSubmenu"] .bi-chevron-down').classList.replace('bi-chevron-down', 'bi-chevron-up');
+        });
+        document.getElementById('reportSubmenu').addEventListener('hide.bs.collapse', function () {
+            document.querySelector('[data-bs-target="#reportSubmenu"] .bi-chevron-up').classList.replace('bi-chevron-up', 'bi-chevron-down');
+        });
+    </script>
+</body>
+
+</html>

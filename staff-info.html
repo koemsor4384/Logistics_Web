@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DLTS Cambodia - Staff Info Report</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .table-custom {
+            border-collapse: separate;
+            border-spacing: 0;
+            width: 100%;
+        }
+
+        .table-custom th {
+            background-color: #f8fafc;
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.025em;
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .table-custom td {
+            padding: 1rem;
+            border-bottom: 1px solid #f1f5f9;
+            color: #1e293b;
+            font-size: 0.875rem;
+        }
+
+        .branch-header {
+            background-color: #e2e8f0 !important;
+            color: #1e293b;
+            padding: 0.5rem 1rem !important;
+            font-size: 0.9rem;
+        }
+
+        .btn-pill {
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.2s;
+            border: none;
+            background: transparent;
+            color: #64748b;
+        }
+
+        .btn-pill.active {
+            background-color: #0d6efd;
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top Navbar -->
+    <nav class="top-navbar">
+        <div class="brand-logo">
+            <div class="logo-circle">DL</div>
+            <div>
+                <div class="fw-bold">DLTS Cambodia</div>
+                <div style="font-size: 0.75rem; font-weight: 400; opacity: 0.9;">Domestic Logistic Tracking - Gen-Z-UI
+                </div>
+            </div>
+        </div>
+        <div class="user-profile">
+            <div class="text-end d-none d-md-block">
+                <div class="fw-bold">Hello,</div>
+                <div style="font-size: 0.8rem;">SAY Koemsor</div>
+            </div>
+            <img src="https://ui-avatars.com/api/?name=Say+Koemsor&background=0D8ABC&color=fff" alt="User"
+                class="user-avatar">
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">MAIN</div>
+        <nav class="nav flex-column">
+            <a href="index.html" class="nav-link">
+                <i class="bi bi-grid-1x2-fill"></i> Dashboard
+            </a>
+            <a href="shipment.html" class="nav-link">
+                <i class="bi bi-plus-circle"></i> Shipment
+            </a>
+            <a href="tracking.html" class="nav-link">
+                <i class="bi bi-eye"></i> Tracking Page
+            </a>
+            <a href="branches.html" class="nav-link">
+                <i class="bi bi-diagram-3"></i> Branches
+            </a>
+            <a href="users.html" class="nav-link">
+                <i class="bi bi-people"></i> Staff
+            </a>
+            <a href="expense.html" class="nav-link">
+                <i class="bi bi-wallet2"></i> Expense
+            </a>
+            <a href="truck.html" class="nav-link">
+                <i class="bi bi-truck"></i> Truck
+            </a>
+            <div class="nav-item">
+                <a href="#reportSubmenu" class="nav-link active d-flex justify-content-between align-items-center"
+                    data-bs-toggle="collapse">
+                    <span><i class="bi bi-file-earmark-text"></i> Report</span>
+                    <i class="bi bi-chevron-down small"></i>
+                </a>
+                <div class="collapse show" id="reportSubmenu">
+                    <nav class="nav flex-column ms-3 small">
+                        <a href="report.html" class="nav-link py-1">. Shipment</a>
+                        <a href="income-outcome.html" class="nav-link py-1">. Outcome</a>
+                        <a href="staff-info.html" class="nav-link py-1 active">. Staff Info</a>
+                        <a href="report-branches.html" class="nav-link py-1">. Branch</a>
+                        <a href="vehicle-truck.html" class="nav-link py-1">. Vehicle truck</a>
+                    </nav>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="bg-white rounded-3 shadow-sm p-4 mb-4">
+            <h4 class="fw-bold mb-4">Staff Information Report</h4>
+
+            <!-- Filters -->
+            <div class="d-flex align-items-center gap-4 mb-4 border-bottom pb-4 flex-wrap">
+                <div class="dropdown">
+                    <button class="btn btn-link text-dark text-decoration-none dropdown-toggle fw-bold p-0"
+                        type="button" id="branchFilterBtn" data-bs-toggle="dropdown">
+                        All Branch <i class="bi bi-chevron-down ms-1 small"></i>
+                    </button>
+                    <ul class="dropdown-menu" id="branchFilterMenu">
+                        <li><a class="dropdown-item" href="#" data-branch="All Branch">All Branch</a></li>
+                        <li><a class="dropdown-item" href="#" data-branch="Phnom Penh">Phnom Penh</a></li>
+                        <li><a class="dropdown-item" href="#" data-branch="Siem Reap">Siem Reap</a></li>
+                    </ul>
+                </div>
+
+                <div class="dropdown border-end pe-4 me-2">
+                    <button class="btn btn-link text-dark text-decoration-none dropdown-toggle fw-bold p-0"
+                        type="button" id="viewModeFilterBtn" data-bs-toggle="dropdown">
+                        As days <i class="bi bi-chevron-down ms-1 small"></i>
+                    </button>
+                    <ul class="dropdown-menu" id="viewModeFilterMenu">
+                        <li><a class="dropdown-item" href="#" data-mode="days">As days</a></li>
+                        <li><a class="dropdown-item" href="#" data-mode="month">As month</a></li>
+                        <li><a class="dropdown-item" href="#" data-mode="year">As year</a></li>
+                    </ul>
+                </div>
+
+                <div id="filterInputContainer" class="d-flex align-items-center gap-2">
+                    <input type="date" id="dateFilterInput" class="form-control form-control-sm border-0 fw-bold"
+                        style="width: 150px;">
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table-custom">
+                    <thead>
+                        <tr>
+                            <th>STAFF ID</th>
+                            <th>NAME</th>
+                            <th>ROLE</th>
+                            <th>PHONE</th>
+                            <th>EMAIL</th>
+                            <th>SALARY</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="staffReportTableBody">
+                        <!-- Data will be rendered here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Data Manager and App Logic -->
+    <script src="js/data-manager.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
